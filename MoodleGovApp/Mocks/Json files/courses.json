@@ -1,0 +1,991 @@
+{
+  "module": "Courses",
+  "baseUrl": "https://api.sharjahpolice.ae",
+  "endpoints": [
+    {
+      "id": "course_01",
+      "name": "Get Enrolled Courses",
+      "screen": "Dashboard — All Training Programs; Courses tab list",
+      "method": "GET",
+      "endpoint": "/api/courses/enrolled",
+      "headers": {},
+      "queryParams": {
+        "userId": 101,
+        "status": "all",
+        "page": 1,
+        "limit": 20
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "total": 3,
+            "page": 1,
+            "limit": 20,
+            "courses": [
+              {
+                "id": 101,
+                "shortName": "CIT-2024",
+                "fullName": "Criminal Investigation Techniques",
+                "instructor": "Maj. Ahmed Al-Mansouri",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/101/cover.jpg",
+                "progress": 68,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": true,
+                "category": "Criminal Investigation",
+                "dueLabel": "Due in 2 days"
+              },
+              {
+                "id": 102,
+                "shortName": "TLE-2024",
+                "fullName": "Traffic Law & Enforcement",
+                "instructor": "Lt. Fatima Al-Zaabi",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/102/cover.jpg",
+                "progress": 40,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": false,
+                "category": "Traffic",
+                "dueLabel": "Due tomorrow"
+              },
+              {
+                "id": 103,
+                "shortName": "CP-2024",
+                "fullName": "Community Policing",
+                "instructor": "Lt. Col. Saeed Al-Nuyami",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/103/cover.jpg",
+                "progress": 45,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": false,
+                "category": "Community",
+                "dueLabel": "Due in 5 days"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_02",
+      "name": "Get Course Contents",
+      "screen": "Course Overview — full course detail, instructor, dates, progress, modules list",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "id": 101,
+            "fullName": "Criminal Investigation Techniques",
+            "instructor": "Maj. Ahmed Al-Mansouri",
+            "startDate": "2024-10-12",
+            "endDate": "2024-11-30",
+            "status": "in_progress",
+            "hasCertificate": true,
+            "overallProgress": 68,
+            "nextRequiredAssignment": {
+              "id": 205,
+              "name": "Module 3 Assessment",
+              "type": "exam",
+              "dueDate": "2024-10-24T23:59:00Z",
+              "dueLabel": "Due in 2 days",
+              "cmid": 205
+            },
+            "totalModules": 4,
+            "courseResources": {
+              "label": "Course Resources",
+              "description": "PDFs, templates, and guides",
+              "url": "/api/courses/101/resources"
+            },
+            "modules": [
+              {
+                "id": 1001,
+                "name": "Fundamentals of Scene Preservation",
+                "shortName": "Mod 1",
+                "section": 1,
+                "status": "completed",
+                "completionPercent": 100,
+                "totalActivities": 3,
+                "completedActivities": 3,
+                "isLocked": false
+              },
+              {
+                "id": 1002,
+                "name": "Evidence Collection",
+                "shortName": "Mod 2",
+                "section": 2,
+                "status": "completed",
+                "completionPercent": 100,
+                "totalActivities": 3,
+                "completedActivities": 3,
+                "isLocked": false
+              },
+              {
+                "id": 1003,
+                "name": "Advanced Interview Techniques",
+                "shortName": "Module 3",
+                "section": 3,
+                "status": "in_progress",
+                "completionPercent": 45,
+                "totalActivities": 4,
+                "completedActivities": 2,
+                "isLocked": false,
+                "activities": [
+                  {
+                    "id": 202,
+                    "name": "Psychology of Suspects",
+                    "type": "video",
+                    "duration": "12 mins",
+                    "status": "completed"
+                  },
+                  {
+                    "id": 203,
+                    "name": "Interrogation Room Setup",
+                    "type": "reading",
+                    "duration": "8 mins",
+                    "status": "completed"
+                  },
+                  {
+                    "id": 204,
+                    "name": "Body Language Analysis",
+                    "type": "video",
+                    "duration": "25 mins",
+                    "status": "in_progress"
+                  },
+                  {
+                    "id": 205,
+                    "name": "Module 3 Assessment",
+                    "type": "exam",
+                    "status": "pending",
+                    "dueLabel": "Due in 2 days",
+                    "dueDate": "2024-10-24T23:59:00Z"
+                  }
+                ]
+              },
+              {
+                "id": 1004,
+                "name": "Digital Forensics Basics",
+                "shortName": "Module 4",
+                "section": 4,
+                "status": "locked",
+                "completionPercent": 0,
+                "totalActivities": 5,
+                "completedActivities": 0,
+                "isLocked": true
+              }
+            ]
+          }
+        },
+        "404": {
+          "success": false,
+          "errorCode": "COURSE_NOT_FOUND",
+          "message": "Course not found or user is not enrolled."
+        }
+      }
+    },
+    {
+      "id": "course_03",
+      "name": "Get Course Completion Status",
+      "screen": "Course Overview — progress bar (68%); Dashboard course card progress",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/completion",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "completed": false,
+            "progressPercent": 68,
+            "totalActivities": 14,
+            "completedActivities": 9,
+            "status": "in_progress",
+            "completionCriteria": [
+              {
+                "type": "activities",
+                "label": "Activities completed",
+                "value": "9 of 14",
+                "complete": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_04",
+      "name": "Get Grades",
+      "screen": "Grades tab — Overall Performance 89%, Assessment Results, Completed Programs",
+      "method": "GET",
+      "endpoint": "/api/courses/grades/overview",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "overallPerformance": {
+              "percent": 89,
+              "completedCourses": 12,
+              "certificates": 3,
+              "pendingGrades": 2
+            },
+            "assessmentResults": [
+              {
+                "id": "ar_1",
+                "type": "REPORT",
+                "name": "Crime Scene Analysis Report",
+                "courseName": "Criminal Investigation Basics",
+                "courseId": 101,
+                "grade": 95,
+                "maxGrade": 100,
+                "gradeLabel": "95 / 100",
+                "performanceLabel": "Excellent",
+                "performanceColor": "green",
+                "status": "graded"
+              },
+              {
+                "id": "ar_2",
+                "type": "QUIZ",
+                "name": "Forensic Evidence Quiz",
+                "courseName": "Forensic Science",
+                "courseId": 102,
+                "grade": 88,
+                "maxGrade": 100,
+                "gradeLabel": "88 / 100",
+                "performanceLabel": "Very Good",
+                "performanceColor": "green",
+                "status": "graded"
+              },
+              {
+                "id": "ar_3",
+                "type": "EXAMINATION",
+                "name": "Traffic Law Examination",
+                "courseName": "Traffic Law",
+                "courseId": 103,
+                "grade": null,
+                "maxGrade": 100,
+                "gradeLabel": null,
+                "performanceLabel": "Pending Review",
+                "performanceColor": "orange",
+                "status": "pending_review"
+              }
+            ],
+            "completedPrograms": [
+              {
+                "id": 201,
+                "name": "Criminal Investigation",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/201/cover.jpg",
+                "instructor": "Dr. Hossen Al-Muhairi",
+                "completedAtFormatted": "Dec 15, 2024",
+                "finalGrade": 95,
+                "finalGradeFormatted": "95%",
+                "certificateStatus": "available",
+                "certificateUrl": "/api/certificates/cert_1/view"
+              },
+              {
+                "id": 202,
+                "name": "Traffic Law",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/202/cover.jpg",
+                "instructor": "Capt. Omar Al-Rashidi",
+                "completedAtFormatted": "Dec 8, 2024",
+                "finalGrade": 88,
+                "finalGradeFormatted": "88%",
+                "certificateStatus": "pending",
+                "certificateUrl": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_05",
+      "name": "Get Activities",
+      "screen": "Course Overview — activity list inside Module 3 (video, reading, exam items with status)",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/activities",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101,
+        "sectionId": 1003
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "sectionId": 1003,
+            "activities": [
+              {
+                "id": 202,
+                "name": "Psychology of Suspects",
+                "type": "video",
+                "duration": "12 mins",
+                "status": "completed",
+                "completedAt": "2024-10-17T10:00:00Z",
+                "url": "https://lms.sharjahpolice.ae/mod/url/view.php?id=202"
+              },
+              {
+                "id": 203,
+                "name": "Interrogation Room Setup",
+                "type": "reading",
+                "duration": "8 mins",
+                "status": "completed",
+                "completedAt": "2024-10-17T11:00:00Z",
+                "url": "https://lms.sharjahpolice.ae/mod/resource/view.php?id=203"
+              },
+              {
+                "id": 204,
+                "name": "Body Language Analysis",
+                "type": "video",
+                "duration": "25 mins",
+                "status": "in_progress",
+                "completedAt": null,
+                "url": "https://lms.sharjahpolice.ae/mod/url/view.php?id=204"
+              },
+              {
+                "id": 205,
+                "name": "Module 3 Assessment",
+                "type": "exam",
+                "status": "pending",
+                "dueDate": "2024-10-24T23:59:00Z",
+                "dueLabel": "Due in 2 days",
+                "completedAt": null,
+                "url": "https://lms.sharjahpolice.ae/mod/assign/view.php?id=205"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_06",
+      "name": "Search Courses by Keyword",
+      "screen": "Dashboard — search training programs input",
+      "method": "GET",
+      "endpoint": "/api/courses/search",
+      "headers": {},
+      "queryParams": {
+        "userId": 101,
+        "q": "Criminal Investigation",
+        "page": 1,
+        "limit": 10
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "total": 1,
+            "courses": [
+              {
+                "id": 101,
+                "fullName": "Criminal Investigation Techniques",
+                "instructor": "Maj. Ahmed Al-Mansouri",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/101/cover.jpg",
+                "progress": 68,
+                "status": "active",
+                "category": "Criminal Investigation"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_07",
+      "name": "Get All Sections / Modules of a Course",
+      "screen": "Course Overview — Course Modules row (Mod 1, Mod 2 cards + Module 3, Module 4 expanded list)",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/sections",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "totalSections": 4,
+            "sections": [
+              {
+                "id": 1001,
+                "name": "Fundamentals of Scene Preservation",
+                "shortName": "Mod 1",
+                "section": 1,
+                "status": "completed",
+                "totalActivities": 3,
+                "completedActivities": 3,
+                "isLocked": false
+              },
+              {
+                "id": 1002,
+                "name": "Evidence Collection",
+                "shortName": "Mod 2",
+                "section": 2,
+                "status": "completed",
+                "totalActivities": 3,
+                "completedActivities": 3,
+                "isLocked": false
+              },
+              {
+                "id": 1003,
+                "name": "Advanced Interview Techniques",
+                "shortName": "Module 3",
+                "section": 3,
+                "status": "in_progress",
+                "totalActivities": 4,
+                "completedActivities": 2,
+                "isLocked": false
+              },
+              {
+                "id": 1004,
+                "name": "Digital Forensics Basics",
+                "shortName": "Module 4",
+                "section": 4,
+                "status": "locked",
+                "totalActivities": 5,
+                "completedActivities": 0,
+                "isLocked": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_08",
+      "name": "Get Single Module Details",
+      "screen": "Course Overview — expanded Module 3 with 4 activity rows",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/sections/{sectionId}",
+      "pathParams": {
+        "courseId": 101,
+        "sectionId": 1003
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "id": 1003,
+            "name": "Advanced Interview Techniques",
+            "section": 3,
+            "status": "in_progress",
+            "completionPercent": 45,
+            "totalActivities": 4,
+            "completedActivities": 2,
+            "isLocked": false,
+            "activities": [
+              {
+                "id": 202,
+                "name": "Psychology of Suspects",
+                "type": "video",
+                "duration": "12 mins",
+                "status": "completed"
+              },
+              {
+                "id": 203,
+                "name": "Interrogation Room Setup",
+                "type": "reading",
+                "duration": "8 mins",
+                "status": "completed"
+              },
+              {
+                "id": 204,
+                "name": "Body Language Analysis",
+                "type": "video",
+                "duration": "25 mins",
+                "status": "in_progress"
+              },
+              {
+                "id": 205,
+                "name": "Module 3 Assessment",
+                "type": "exam",
+                "status": "pending",
+                "dueDate": "2024-10-24T23:59:00Z",
+                "dueLabel": "Due in 2 days"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_09",
+      "name": "Get File Resources in Course",
+      "screen": "Assignment Details — Resources section (Scene_Photos.zip 12MB, Report_Template.pdf 2.4MB)",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/resources",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "resources": [
+              {
+                "id": "res_1",
+                "name": "Scene_Photos.zip",
+                "fileName": "Scene_Photos.zip",
+                "mimeType": "application/zip",
+                "fileSizeLabel": "12 MB",
+                "downloadUrl": "https://lms.sharjahpolice.ae/files/courses/101/resources/Scene_Photos.zip"
+              },
+              {
+                "id": "res_2",
+                "name": "Report_Template.pdf",
+                "fileName": "Report_Template.pdf",
+                "mimeType": "application/pdf",
+                "fileSizeLabel": "2.4 MB",
+                "downloadUrl": "https://lms.sharjahpolice.ae/files/courses/101/resources/Report_Template.pdf"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_10",
+      "name": "Get Assignments for Enrolled Courses",
+      "screen": "Tasks tab — all assignment-type tasks; Assignment Details screen",
+      "method": "GET",
+      "endpoint": "/api/courses/assignments",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "total": 6,
+            "assignments": [
+              {
+                "id": 501,
+                "courseId": 101,
+                "courseName": "Criminal Investigation Basics",
+                "cmid": 205,
+                "name": "Crime Scene Analysis Report",
+                "type": "assignment",
+                "intro": "Analyze the provided crime scene photos and submit a comprehensive report detailing potential evidence, suspects, and procedural steps.",
+                "learningObjective": "Apply forensic evidence collection protocols in a simulated environment.",
+                "maxAttempts": 2,
+                "usedAttempts": 1,
+                "maxGrade": 100,
+                "gradeWeightPercent": 15,
+                "submissionTypes": ["file", "onlinetext"],
+                "allowedFileTypes": [".pdf", ".docx"],
+                "maxFileSizeMB": 25,
+                "requirements": [
+                  "Include incident diagram",
+                  "Minimum 500 words analysis",
+                  "Cite relevant penal codes"
+                ],
+                "requireIntegrityStatement": true,
+                "integrityStatementText": "I confirm this submission follows academy integrity rules and is my original work.",
+                "dueDate": "2024-10-24T23:59:00Z",
+                "dueDateFormatted": "Oct 24, 11:59 PM",
+                "dueLabel": "Due in 2 days",
+                "status": "pending",
+                "resources": [
+                  {
+                    "name": "Scene_Photos.zip",
+                    "fileSizeLabel": "12 MB",
+                    "mimeType": "application/zip",
+                    "downloadUrl": "https://lms.sharjahpolice.ae/files/courses/101/resources/Scene_Photos.zip"
+                  },
+                  {
+                    "name": "Report_Template.pdf",
+                    "fileSizeLabel": "2.4 MB",
+                    "mimeType": "application/pdf",
+                    "downloadUrl": "https://lms.sharjahpolice.ae/files/courses/101/resources/Report_Template.pdf"
+                  }
+                ]
+              },
+              {
+                "id": 502,
+                "courseId": 102,
+                "courseName": "Traffic Law Enforcement",
+                "cmid": 310,
+                "name": "Traffic Incident Report",
+                "type": "practical_task",
+                "intro": "Document a simulated traffic incident using standard reporting procedures.",
+                "maxAttempts": 1,
+                "usedAttempts": 0,
+                "maxGrade": 100,
+                "gradeWeightPercent": 10,
+                "submissionTypes": ["file"],
+                "allowedFileTypes": [".pdf", ".docx"],
+                "maxFileSizeMB": 25,
+                "requirements": [],
+                "requireIntegrityStatement": true,
+                "integrityStatementText": "I confirm this submission follows academy integrity rules and is my original work.",
+                "dueDate": "2025-01-25T23:59:00Z",
+                "dueDateFormatted": "Jan 25, 2025",
+                "dueLabel": "Overdue — Jan 25, 2025",
+                "status": "overdue",
+                "resources": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_11",
+      "name": "Get User Submission Status for an Assignment",
+      "screen": "Assignment Details — Status: Not submitted yet; Submission screen timer & uploaded file",
+      "method": "GET",
+      "endpoint": "/api/courses/assignments/{assignmentId}/submission",
+      "pathParams": {
+        "assignmentId": 501
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "assignmentId": 501,
+            "status": "not_submitted",
+            "attemptsUsed": 1,
+            "maxAttempts": 2,
+            "timeRemaining": "2 Days, 4 Hours",
+            "deadline": "Oct 24, 11:59 PM",
+            "gradingStatus": "not_graded",
+            "grade": null,
+            "feedback": null,
+            "submittedFiles": [],
+            "onlineText": null,
+            "canEdit": true,
+            "canSubmit": true,
+            "isLate": false,
+            "previousAttempts": [
+              {
+                "attemptNumber": 1,
+                "status": "returned",
+                "submittedAt": "2024-10-14T10:00:00Z",
+                "grade": null,
+                "feedback": "Please revise the incident diagram section."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_12",
+      "name": "Save / Submit Assignment Text or Files",
+      "screen": "Assignment Submission — Browse Files, uploaded file shown (crime_scene_report_v... 2.4MB)",
+      "method": "POST",
+      "endpoint": "/api/courses/assignments/{assignmentId}/submission/save",
+      "pathParams": {
+        "assignmentId": 501
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": {
+        "submissionType": "file",
+        "draftItemId": 987654,
+        "onlineText": null,
+        "comments": "Please review the attached incident diagram on page 3."
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Submission saved as draft.",
+          "data": {
+            "submissionId": 9001,
+            "status": "draft",
+            "savedAt": "2024-10-22T13:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "course_13",
+      "name": "Finalize Assignment Submission",
+      "screen": "Assignment Submission — Review & Submit button (with integrity checkbox checked)",
+      "method": "POST",
+      "endpoint": "/api/courses/assignments/{assignmentId}/submission/finalize",
+      "pathParams": {
+        "assignmentId": 501
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": {
+        "submissionId": 9001,
+        "acceptIntegrityStatement": true,
+        "comments": "Please review the attached incident diagram on page 3."
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Assignment submitted successfully.",
+          "data": {
+            "submissionId": 9001,
+            "status": "submitted",
+            "submittedAt": "2024-10-22T14:30:00Z",
+            "gradingStatus": "not_graded"
+          }
+        },
+        "422": {
+          "success": false,
+          "errorCode": "INTEGRITY_NOT_ACCEPTED",
+          "message": "You must accept the submission integrity statement."
+        }
+      }
+    },
+    {
+      "id": "course_14",
+      "name": "Upload File Attachment",
+      "screen": "Assignment Submission — Tap to browse / Browse Files button (PDF, DOCX, JPG, Max 25MB)",
+      "method": "POST",
+      "endpoint": "/api/courses/assignments/{assignmentId}/upload",
+      "pathParams": {
+        "assignmentId": 501
+      },
+      "headers": {
+        "Content-Type": "multipart/form-data"
+      },
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": {
+        "file": "{{binary_file}}",
+        "draftItemId": 0
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "draftItemId": 987654,
+            "file": {
+              "fileName": "crime_scene_report_v1.pdf",
+              "fileSizeLabel": "2.4 MB",
+              "mimeType": "application/pdf",
+              "previewUrl": "https://lms.sharjahpolice.ae/drafts/101/987654/crime_scene_report_v1.pdf"
+            }
+          }
+        },
+        "422": {
+          "success": false,
+          "errorCode": "FILE_TOO_LARGE",
+          "message": "File exceeds the maximum allowed size of 25MB."
+        }
+      }
+    },
+    {
+      "id": "course_15",
+      "name": "Get Quizzes for Enrolled Courses",
+      "screen": "Tasks tab — Quiz-type task cards (Forensic Evidence Collection, Behavioural Profiling Quiz)",
+      "method": "GET",
+      "endpoint": "/api/courses/quizzes",
+      "headers": {},
+      "queryParams": {
+        "userId": 101,
+        "courseIds": "101,102,103",
+        "status": "all"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "total": 2,
+            "quizzes": [
+              {
+                "id": 601,
+                "courseId": 103,
+                "courseName": "Forensic Science Basics",
+                "cmid": 301,
+                "name": "Forensic Evidence Collection",
+                "type": "quiz",
+                "timeLimitFormatted": "30 mins",
+                "maxAttempts": 2,
+                "maxGrade": 100,
+                "closeDateFormatted": "Jan 22, 2025",
+                "status": "submitted",
+                "userGrade": null,
+                "submittedAt": "2025-01-22T14:00:00Z"
+              },
+              {
+                "id": 602,
+                "courseId": 104,
+                "courseName": "Criminal Psychology",
+                "cmid": 306,
+                "name": "Behavioural Profiling Quiz",
+                "type": "quiz",
+                "timeLimitFormatted": "20 mins",
+                "maxAttempts": 2,
+                "maxGrade": 100,
+                "closeDateFormatted": "Jan 18, 2025",
+                "status": "submitted",
+                "userGrade": null,
+                "submittedAt": "2025-01-18T10:00:00Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_16",
+      "name": "Get Grade Items for a Course",
+      "screen": "Grades tab — Assessment Results cards per course (grade, type, performance label)",
+      "method": "GET",
+      "endpoint": "/api/courses/{courseId}/grades",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "courseName": "Criminal Investigation Techniques",
+            "finalGrade": 92.0,
+            "gradeItems": [
+              {
+                "id": "gi_1",
+                "name": "Crime Scene Analysis Report",
+                "type": "assign",
+                "grade": null,
+                "maxGrade": 100,
+                "status": "not_graded",
+                "label": "-"
+              },
+              {
+                "id": "gi_2",
+                "name": "Module 1 Quiz",
+                "type": "quiz",
+                "grade": 88.0,
+                "maxGrade": 100,
+                "status": "graded",
+                "label": "88.00",
+                "percentFormatted": "88%",
+                "letterGrade": "B+"
+              },
+              {
+                "id": "gi_3",
+                "name": "Course Total",
+                "type": "course_total",
+                "grade": 92.0,
+                "maxGrade": 100,
+                "status": "graded",
+                "label": "92.00",
+                "percentFormatted": "92%",
+                "letterGrade": "A"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "course_17",
+      "name": "Get Overview Grades Across All Courses",
+      "screen": "Grades tab — top card: 89% overall, 12 completed, 3 certificates, 2 pending",
+      "method": "GET",
+      "endpoint": "/api/courses/grades/summary",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "overallPercent": 89,
+            "completedCourses": 12,
+            "certificates": 3,
+            "pendingGrades": 2,
+            "courseGrades": [
+              {
+                "courseId": 101,
+                "courseName": "Criminal Investigation Techniques",
+                "grade": 92.0,
+                "status": "active"
+              },
+              {
+                "courseId": 102,
+                "courseName": "Traffic Law & Enforcement",
+                "grade": 87.0,
+                "status": "active"
+              },
+              {
+                "courseId": 103,
+                "courseName": "Community Policing",
+                "grade": 78.0,
+                "status": "active"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

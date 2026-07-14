@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>APIBaseURL</key>
+	<string>https://psa.intellectilearn.net/</string>
+	<key>Environment</key>
+	<string>Real</string>
+	<key>Fonts</key>
+	<array>
+		<string>Urbanist-Regular.ttf</string>
+		<string>Urbanist-Medium.ttf</string>
+		<string>Urbanist-SemiBold.ttf</string>
+	</array>
+	<key>MOODLE_WS_TOKEN</key>
+	<string>806ee7ead6ff9e266f6f6700c8b71e00</string>
+	<key>MoodleWSToken</key>
+	<string>806ee7ead6ff9e266f6f6700c8b71e00</string>
+	<key>UseRemoteMock</key>
+	<false/>
+</dict>
+</plist>

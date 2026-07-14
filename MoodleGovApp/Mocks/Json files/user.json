@@ -1,0 +1,337 @@
+{
+  "module": "User",
+  "baseUrl": "https://api.sharjahpolice.ae",
+  "endpoints": [
+    {
+      "id": "user_01",
+      "name": "Get User Profile",
+      "screen": "Profile — name, avatar, level, XP, rank, badges, certificates, settings",
+      "method": "GET",
+      "endpoint": "/api/user/profile",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "id": 101,
+            "fullName": "Ahmed Al Mansoori",
+            "email": "ahmed@academy.gov.ae",
+            "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/101/avatar.jpg",
+            "role": "participant",
+            "department": "Criminal Investigation",
+            "institution": "Sharjah Police Academy",
+            "batch": "Batch 42",
+            "rank": "Cadet",
+            "rankNumber": 12,
+            "level": 5,
+            "totalXP": 1250,
+            "xpToNextLevel": 120,
+            "xpProgressPercent": 91,
+            "performance": {
+              "overallProgress": 78,
+              "overallProgressLabel": "All modules",
+              "averageGrade": 92,
+              "averageGradeLabel": "Current semester",
+              "taskCompletion": 85,
+              "taskCompletionLabel": "Assignments & Quizzes"
+            },
+            "badges": [
+              {
+                "id": "b1",
+                "name": "Tactical Master",
+                "icon": "shield-star",
+                "earnedAt": "2024-10-20T00:00:00Z"
+              },
+              {
+                "id": "b2",
+                "name": "Law Expert",
+                "icon": "scale",
+                "earnedAt": "2024-11-01T00:00:00Z"
+              },
+              {
+                "id": "b3",
+                "name": "Marksman Elite",
+                "icon": "target",
+                "earnedAt": "2024-11-15T00:00:00Z"
+              }
+            ],
+            "certificates": [
+              {
+                "id": "cert_1",
+                "courseName": "Advanced Criminal Investigation",
+                "status": "completed",
+                "approvalStatus": "approved",
+                "completedAtFormatted": "Oct 12, 2024",
+                "viewUrl": "/api/certificates/cert_1/view",
+                "downloadUrl": "/api/certificates/cert_1/download",
+                "isAvailable": true
+              },
+              {
+                "id": "cert_2",
+                "courseName": "Cybercrime Fundamentals",
+                "status": "completed",
+                "approvalStatus": "pending",
+                "completedAtFormatted": "Nov 05, 2024",
+                "viewUrl": null,
+                "downloadUrl": null,
+                "isAvailable": false,
+                "pendingMessage": "Available after final approval"
+              }
+            ],
+            "settings": {
+              "language": "en",
+              "notificationsEnabled": true
+            }
+          }
+        },
+        "401": {
+          "success": false,
+          "errorCode": "UNAUTHORIZED",
+          "message": "Invalid or expired token."
+        }
+      }
+    },
+    {
+      "id": "user_02",
+      "name": "Get Enrolled Courses",
+      "screen": "Dashboard — Continue Training card, All Training Programs section",
+      "method": "GET",
+      "endpoint": "/api/user/courses",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "totalEnrolled": 3,
+            "courses": [
+              {
+                "id": 101,
+                "shortName": "CIT-2024",
+                "fullName": "Criminal Investigation Techniques",
+                "instructor": "Maj. Ahmed Al-Mansouri",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/101/cover.jpg",
+                "progress": 68,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": true,
+                "activeTasks": 2,
+                "dueLabel": "Due in 2 days",
+                "category": "Criminal Investigation",
+                "lastAccessed": "2024-10-17T10:30:00Z"
+              },
+              {
+                "id": 102,
+                "shortName": "TLE-2024",
+                "fullName": "Traffic Law & Enforcement",
+                "instructor": "Lt. Fatima Al-Zaabi",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/102/cover.jpg",
+                "progress": 40,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": false,
+                "activeTasks": 1,
+                "dueLabel": "Due tomorrow",
+                "category": "Traffic",
+                "lastAccessed": "2024-10-16T08:00:00Z"
+              },
+              {
+                "id": 103,
+                "shortName": "CP-2024",
+                "fullName": "Community Policing",
+                "instructor": "Lt. Col. Saeed Al-Nuyami",
+                "courseImageUrl": "https://lms.sharjahpolice.ae/files/courses/103/cover.jpg",
+                "progress": 45,
+                "status": "active",
+                "startDate": "2024-10-12",
+                "endDate": "2024-11-30",
+                "hasCertificate": false,
+                "activeTasks": 1,
+                "dueLabel": "Due in 5 days",
+                "category": "Community",
+                "lastAccessed": "2024-10-15T14:00:00Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "user_03",
+      "name": "Get User Preferences",
+      "screen": "Profile — Settings section (Language, Notifications toggle)",
+      "method": "GET",
+      "endpoint": "/api/user/preferences",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "language": "en",
+            "notificationsEnabled": true,
+            "emailNotifications": true,
+            "pushNotifications": true
+          }
+        }
+      }
+    },
+    {
+      "id": "user_04",
+      "name": "Get Leaderboard",
+      "screen": "Dashboard — Leaderboard section (rank, name, XP, current user highlighted at rank #12)",
+      "method": "GET",
+      "endpoint": "/api/user/leaderboard",
+      "headers": {},
+      "queryParams": {
+        "userId": 101,
+        "limit": 5
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "currentUserRank": 12,
+            "totalParticipants": 38,
+            "leaderboard": [
+              {
+                "rank": 1,
+                "userId": 55,
+                "fullName": "Ahmed Al-Hashimi",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/55/avatar.jpg",
+                "xp": 1850,
+                "level": 6,
+                "course": "Criminal Investigation",
+                "isCurrentUser": false
+              },
+              {
+                "rank": 2,
+                "userId": 67,
+                "fullName": "Mariam Al-Zaabi",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/67/avatar.jpg",
+                "xp": 1720,
+                "level": 6,
+                "course": null,
+                "isCurrentUser": false
+              },
+              {
+                "rank": 3,
+                "userId": 71,
+                "fullName": "Khalid Al-Nuermi",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/71/avatar.jpg",
+                "xp": 1580,
+                "level": 5,
+                "course": "Community Policing",
+                "isCurrentUser": false
+              },
+              {
+                "rank": 4,
+                "userId": 33,
+                "fullName": "Sara Al-Mansoori",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/33/avatar.jpg",
+                "xp": 1420,
+                "level": 5,
+                "course": null,
+                "isCurrentUser": false
+              },
+              {
+                "rank": 5,
+                "userId": 28,
+                "fullName": "Mohammed Al-Rashidi",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/28/avatar.jpg",
+                "xp": 1380,
+                "level": 5,
+                "course": null,
+                "isCurrentUser": false
+              },
+              {
+                "rank": 12,
+                "userId": 101,
+                "fullName": "Ahmed Al Mansoori",
+                "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/101/avatar.jpg",
+                "xp": 1250,
+                "level": 5,
+                "course": null,
+                "isCurrentUser": true,
+                "xpThisWeek": 32
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "user_05",
+      "name": "Post User Preferences",
+      "screen": "Profile — Language toggle & Notifications switch",
+      "method": "POST",
+      "endpoint": "/api/user/preferences",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": {
+        "language": "ar",
+        "notificationsEnabled": true,
+        "emailNotifications": true,
+        "pushNotifications": true
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "Preferences updated successfully.",
+          "data": {
+            "language": "ar",
+            "notificationsEnabled": true,
+            "emailNotifications": true,
+            "pushNotifications": true
+          }
+        }
+      }
+    },
+    {
+      "id": "user_06",
+      "name": "Post Profile Picture",
+      "screen": "Profile — Edit Profile > change avatar photo",
+      "method": "POST",
+      "endpoint": "/api/user/profile-picture",
+      "headers": {
+        "Content-Type": "multipart/form-data"
+      },
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": {
+        "image": "{{binary_image_file}}"
+      },
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "profileImageUrl": "https://lms.sharjahpolice.ae/files/users/101/avatar.jpg?rev=2"
+          }
+        },
+        "422": {
+          "success": false,
+          "errorCode": "INVALID_FILE",
+          "message": "File must be an image (JPG, PNG) under 5MB."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "module": "Certificates",
+  "baseUrl": "https://api.sharjahpolice.ae",
+  "endpoints": [
+    {
+      "id": "cert_01",
+      "name": "Get Issued Certificates",
+      "screen": "Profile — Certificates section (Completed: Advanced Criminal Investigation; Pending Approval: Cybercrime Fundamentals)",
+      "method": "GET",
+      "endpoint": "/api/certificates",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "certificates": [
+              {
+                "id": "cert_1",
+                "courseName": "Advanced Criminal Investigation",
+                "courseId": 201,
+                "status": "completed",
+                "approvalStatus": "approved",
+                "completedAtFormatted": "Oct 12, 2024",
+                "certificateCode": "SPA-2024-ACI-042",
+                "viewUrl": "/api/certificates/cert_1/view",
+                "downloadUrl": "/api/certificates/cert_1/download",
+                "isAvailable": true
+              },
+              {
+                "id": "cert_2",
+                "courseName": "Cybercrime Fundamentals",
+                "courseId": 202,
+                "status": "completed",
+                "approvalStatus": "pending",
+                "completedAtFormatted": "Nov 05, 2024",
+                "certificateCode": null,
+                "viewUrl": null,
+                "downloadUrl": null,
+                "isAvailable": false,
+                "pendingMessage": "Available after final approval"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cert_02",
+      "name": "Open / Download Certificate",
+      "screen": "Profile — View Certificate button and Download button; Grades — View Certificate button on Completed Programs",
+      "method": "GET",
+      "endpoint": "/api/certificates/{certificateId}/view",
+      "pathParams": {
+        "certificateId": "cert_1"
+      },
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "certificateId": "cert_1",
+            "courseName": "Advanced Criminal Investigation",
+            "certificateCode": "SPA-2024-ACI-042",
+            "holderName": "Ahmed Al Mansoori",
+            "issuedAt": "2024-10-12T00:00:00Z",
+            "issuedAtFormatted": "Oct 12, 2024",
+            "viewUrl": "https://lms.sharjahpolice.ae/certificates/cert_1/view?token={{accessToken}}",
+            "downloadUrl": "https://lms.sharjahpolice.ae/certificates/cert_1/download?token={{accessToken}}",
+            "fileName": "SPA-2024-ACI-042.pdf",
+            "mimeType": "application/pdf"
+          }
+        },
+        "403": {
+          "success": false,
+          "errorCode": "CERTIFICATE_NOT_APPROVED",
+          "message": "Certificate is pending approval and is not yet available."
+        },
+        "404": {
+          "success": false,
+          "errorCode": "CERTIFICATE_NOT_FOUND",
+          "message": "Certificate not found."
+        }
+      }
+    }
+  ]
+}

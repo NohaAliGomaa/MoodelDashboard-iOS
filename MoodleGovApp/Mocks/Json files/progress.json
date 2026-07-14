@@ -1,0 +1,305 @@
+{
+  "module": "Progress",
+  "baseUrl": "https://api.sharjahpolice.ae",
+  "endpoints": [
+    {
+      "id": "prog_01",
+      "name": "Course Completion",
+      "screen": "Course Overview — OVERALL COURSE PROGRESS bar (68%); Dashboard course card progress bar",
+      "method": "GET",
+      "endpoint": "/api/progress/courses/{courseId}",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "completed": false,
+            "progressPercent": 68,
+            "totalActivities": 14,
+            "completedActivities": 9,
+            "status": "in_progress",
+            "completionCriteria": [
+              {
+                "type": "activities",
+                "label": "Activities completed",
+                "value": "9 of 14",
+                "complete": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "prog_02",
+      "name": "Activity Completion",
+      "screen": "Course Overview — checkmarks on activities (Psychology of Suspects ✓, Interrogation Room Setup ✓, Body Language Analysis ▶, Module 3 Assessment pending)",
+      "method": "GET",
+      "endpoint": "/api/progress/courses/{courseId}/activities",
+      "pathParams": {
+        "courseId": 101
+      },
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "queryParams": {
+        "sectionId": 1003
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "courseId": 101,
+            "activities": [
+              {
+                "cmid": 202,
+                "name": "Psychology of Suspects",
+                "type": "video",
+                "status": "completed",
+                "completedAt": "2024-10-17T10:00:00Z"
+              },
+              {
+                "cmid": 203,
+                "name": "Interrogation Room Setup",
+                "type": "reading",
+                "status": "completed",
+                "completedAt": "2024-10-17T11:00:00Z"
+              },
+              {
+                "cmid": 204,
+                "name": "Body Language Analysis",
+                "type": "video",
+                "status": "in_progress",
+                "completedAt": null
+              },
+              {
+                "cmid": 205,
+                "name": "Module 3 Assessment",
+                "type": "exam",
+                "status": "pending",
+                "completedAt": null,
+                "dueDate": "2024-10-24T23:59:00Z",
+                "dueLabel": "Due in 2 days"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "prog_03",
+      "name": "Quiz / Assignment Status",
+      "screen": "Tasks tab — task cards showing Submitted, Graded, Overdue, Due Soon statuses; Assignment Details — Status: Not submitted yet",
+      "method": "GET",
+      "endpoint": "/api/progress/tasks",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}"
+      },
+      "queryParams": {
+        "type": "all",
+        "status": "all"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "summary": {
+              "activeTasks": 5,
+              "dueThisWeek": 12,
+              "submitted": 3,
+              "overdue": 2,
+              "graded": 2
+            },
+            "tasks": [
+              {
+                "id": "task_501",
+                "referenceId": 501,
+                "type": "assignment",
+                "name": "Crime Scene Analysis Report",
+                "courseName": "Criminal Investigation Basics",
+                "courseId": 101,
+                "status": "pending",
+                "urgency": "due_soon",
+                "dueDate": "2025-01-29T23:59:00Z",
+                "dueDateFormatted": "Jan 29, 2025",
+                "dueLabel": "Due in 2 days",
+                "grade": null
+              },
+              {
+                "id": "task_502",
+                "referenceId": 502,
+                "type": "practical_task",
+                "name": "Traffic Incident Report",
+                "courseName": "Traffic Law Enforcement",
+                "courseId": 102,
+                "status": "overdue",
+                "urgency": "overdue",
+                "dueDate": "2025-01-25T23:59:00Z",
+                "dueDateFormatted": "Jan 25, 2025",
+                "dueLabel": "Overdue",
+                "grade": null
+              },
+              {
+                "id": "task_601",
+                "referenceId": 601,
+                "type": "quiz",
+                "name": "Forensic Evidence Collection",
+                "courseName": "Forensic Science Basics",
+                "courseId": 103,
+                "status": "submitted",
+                "urgency": null,
+                "dueDate": "2025-01-22T23:59:00Z",
+                "dueDateFormatted": "Jan 22, 2025",
+                "dueLabel": null,
+                "grade": null
+              },
+              {
+                "id": "task_602",
+                "referenceId": 602,
+                "type": "assignment",
+                "name": "Interview Techniques Reflection",
+                "courseName": "Criminal Psychology",
+                "courseId": 104,
+                "status": "graded",
+                "urgency": null,
+                "dueDate": null,
+                "dueDateFormatted": null,
+                "dueLabel": null,
+                "grade": 92,
+                "gradeLabel": "92%"
+              },
+              {
+                "id": "task_604",
+                "referenceId": 604,
+                "type": "exam",
+                "name": "Criminal Law Mid-Term Exam",
+                "courseName": "Criminal Investigation Basics",
+                "courseId": 101,
+                "status": "graded",
+                "urgency": null,
+                "dueDate": null,
+                "dueDateFormatted": null,
+                "dueLabel": null,
+                "grade": 78,
+                "gradeLabel": "78%"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "prog_04",
+      "name": "Submit Report",
+      "screen": "Assignment Submission — full 3-step flow: upload file → save draft → Review & Submit",
+      "note": "This is a 3-step sequential process. Complete steps in order.",
+      "steps": [
+        {
+          "step": 1,
+          "name": "Upload File Attachment",
+          "method": "POST",
+          "endpoint": "/api/courses/assignments/{assignmentId}/upload",
+          "pathParams": {
+            "assignmentId": 501
+          },
+          "headers": {
+            "Authorization": "Bearer {{accessToken}}",
+            "Content-Type": "multipart/form-data"
+          },
+          "requestBody": {
+            "file": "{{binary_file}}",
+            "draftItemId": 0
+          },
+          "responses": {
+            "200": {
+              "success": true,
+              "data": {
+                "draftItemId": 987654,
+                "file": {
+                  "fileName": "crime_scene_report_v1.pdf",
+                  "fileSizeLabel": "2.4 MB",
+                  "mimeType": "application/pdf",
+                  "previewUrl": "https://lms.sharjahpolice.ae/drafts/101/987654/crime_scene_report_v1.pdf"
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "name": "Save Submission Draft",
+          "method": "POST",
+          "endpoint": "/api/courses/assignments/{assignmentId}/submission/save",
+          "pathParams": {
+            "assignmentId": 501
+          },
+          "headers": {
+            "Authorization": "Bearer {{accessToken}}",
+            "Content-Type": "application/json"
+          },
+          "requestBody": {
+            "submissionType": "file",
+            "draftItemId": 987654,
+            "onlineText": null,
+            "comments": "Please review the attached incident diagram on page 3."
+          },
+          "responses": {
+            "200": {
+              "success": true,
+              "message": "Submission saved as draft.",
+              "data": {
+                "submissionId": 9001,
+                "status": "draft",
+                "savedAt": "2024-10-22T13:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "step": 3,
+          "name": "Finalize / Submit Report",
+          "method": "POST",
+          "endpoint": "/api/courses/assignments/{assignmentId}/submission/finalize",
+          "pathParams": {
+            "assignmentId": 501
+          },
+          "headers": {
+            "Authorization": "Bearer {{accessToken}}",
+            "Content-Type": "application/json"
+          },
+          "requestBody": {
+            "submissionId": 9001,
+            "acceptIntegrityStatement": true,
+            "comments": "Please review the attached incident diagram on page 3."
+          },
+          "responses": {
+            "200": {
+              "success": true,
+              "message": "Assignment submitted successfully.",
+              "data": {
+                "submissionId": 9001,
+                "status": "submitted",
+                "submittedAt": "2024-10-22T14:30:00Z",
+                "gradingStatus": "not_graded"
+              }
+            },
+            "422": {
+              "success": false,
+              "errorCode": "INTEGRITY_NOT_ACCEPTED",
+              "message": "You must accept the submission integrity statement."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

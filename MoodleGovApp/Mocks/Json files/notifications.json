@@ -1,0 +1,104 @@
+{
+  "module": "Notifications",
+  "baseUrl": "https://api.sharjahpolice.ae",
+  "endpoints": [
+    {
+      "id": "notif_01",
+      "name": "Get Moodle Notifications",
+      "screen": "Dashboard — notification bell icon (unread badge count)",
+      "method": "GET",
+      "endpoint": "/api/notifications",
+      "headers": {},
+      "queryParams": {
+        "userId": 101
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "unreadCount": 1,
+            "total": 2,
+            "notifications": [
+              {
+                "id": 9001,
+                "title": "Assignment Due Reminder",
+                "body": "Your assignment \"Crime Scene Analysis Report\" in Criminal Investigation Techniques is due in 2 days (Oct 24, 11:59 PM).",
+                "shortBody": "Assignment due in 2 days",
+                "type": "assignment_due_reminder",
+                "read": false,
+                "createdAt": "2024-10-22T12:00:00Z",
+                "createdAtFormatted": "2 hours ago",
+                "deepLink": "/courses/101/assignments/501",
+                "iconType": "assignment"
+              },
+              {
+                "id": 9002,
+                "title": "Training Session: Community Engagement Workshop",
+                "body": "Reminder: Community Engagement Workshop session is scheduled for Tomorrow, 10:00 AM in Room 204.",
+                "shortBody": "Session tomorrow at 10:00 AM",
+                "type": "event_reminder",
+                "read": true,
+                "createdAt": "2024-10-21T12:00:00Z",
+                "createdAtFormatted": "1 day ago",
+                "deepLink": "/calendar",
+                "iconType": "calendar"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "notif_02",
+      "name": "Mark Notification as Read",
+      "screen": "Dashboard — tapping a notification marks it read",
+      "method": "POST",
+      "endpoint": "/api/notifications/{notificationId}/read",
+      "pathParams": {
+        "notificationId": 9001
+      },
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}",
+        "Content-Type": "application/json"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "data": {
+            "notificationId": 9001,
+            "read": true,
+            "readAt": "2024-10-22T14:00:00Z"
+          }
+        },
+        "404": {
+          "success": false,
+          "errorCode": "NOTIFICATION_NOT_FOUND",
+          "message": "Notification not found."
+        }
+      }
+    },
+    {
+      "id": "notif_03",
+      "name": "Mark All Notifications as Read",
+      "screen": "Dashboard — Mark all read action in notification panel",
+      "method": "POST",
+      "endpoint": "/api/notifications/read-all",
+      "headers": {
+        "Authorization": "Bearer {{accessToken}}",
+        "Content-Type": "application/json"
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "success": true,
+          "message": "All notifications marked as read.",
+          "data": {
+            "updatedCount": 3
+          }
+        }
+      }
+    }
+  ]
+}

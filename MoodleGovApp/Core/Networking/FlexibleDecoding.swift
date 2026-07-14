@@ -1,0 +1,9 @@
+import Foundation
+
+struct FlexibleInt: Codable { let value: Int?; init(from decoder: Decoder) throws { let c = try decoder.singleValueContainer(); if c.decodeNil(){value=nil}else if let i=try? c.decode(Int.self){value=i}else if let d=try? c.decode(Double.self){value=Int(d)}else if let s=try? c.decode(String.self){value=Int(s)}else{value=nil} }; func encode(to encoder: Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) } }
+
+struct FlexibleDouble: Codable { let value: Double?; init(from decoder: Decoder) throws { let c = try decoder.singleValueContainer(); if c.decodeNil(){value=nil}else if let d=try? c.decode(Double.self){value=d}else if let i=try? c.decode(Int.self){value=Double(i)}else if let s=try? c.decode(String.self){value=Double(s)}else{value=nil} }; func encode(to encoder: Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) } }
+
+struct FlexibleString: Codable { let value: String?; init(from decoder: Decoder) throws { let c = try decoder.singleValueContainer(); if c.decodeNil(){value=nil}else if let s=try? c.decode(String.self){value=s}else if let i=try? c.decode(Int.self){value=String(i)}else if let d=try? c.decode(Double.self){value=String(d)}else if let b=try? c.decode(Bool.self){value=b ? "true" : "false"}else{value=nil} }; func encode(to encoder: Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) } }
+
+struct FlexibleBool: Codable { let value: Bool; init(from decoder: Decoder) throws { let c = try decoder.singleValueContainer(); if let b=try? c.decode(Bool.self){value=b}else if let i=try? c.decode(Int.self){value=i != 0}else if let s=try? c.decode(String.self){value=["1","true","yes"].contains(s.lowercased())}else{value=false} }; func encode(to encoder: Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) } }

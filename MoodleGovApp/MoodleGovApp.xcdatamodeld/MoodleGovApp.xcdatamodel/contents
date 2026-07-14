@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
+    <entity name="Item" representedClassName="Item" syncable="YES" codeGenerationType="class">
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="OfflineCacheEntry" representedClassName="OfflineCacheEntry" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="String"/>
+        <attribute name="cacheKey" optional="NO" attributeType="String"/>
+        <attribute name="cachedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="payload" optional="NO" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+    </entity>
+    <entity name="PendingSyncAction" representedClassName="PendingSyncAction" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="String"/>
+        <attribute name="wsfunction" optional="NO" attributeType="String"/>
+        <attribute name="paramsData" optional="NO" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="label" optional="NO" attributeType="String"/>
+        <attribute name="orderIndex" optional="NO" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <elements>
+        <element name="Item" positionX="-63" positionY="-18" width="128" height="44"/>
+        <element name="OfflineCacheEntry" positionX="-63" positionY="54" width="180" height="104"/>
+        <element name="PendingSyncAction" positionX="153" positionY="54" width="180" height="134"/>
+    </elements>
+</model>
